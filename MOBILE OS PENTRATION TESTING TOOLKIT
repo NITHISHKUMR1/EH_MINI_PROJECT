@@ -1,0 +1,104 @@
+# mobilescan.py
+# -----------------------------------------------------------
+# Mobile OS Penetration Testing Toolkit (Educational Edition)
+# Safe implementation — performs basic app and network checks
+# -----------------------------------------------------------
+
+import json
+import os
+import time
+from datetime import datetime
+
+# Simulated database of known insecure permissions
+INSECURE_PERMISSIONS = [
+    "android.permission.READ_SMS",
+    "android.permission.WRITE_EXTERNAL_STORAGE",
+    "android.permission.READ_CONTACTS"
+]
+
+# Simulated database of outdated libraries
+OUTDATED_LIBRARIES = [
+    "com.oldnetwork.lib",
+    "insecure.http.client",
+    "vulnerable.crypto.module"
+]
+
+# Function to scan APK manifest (simulated)
+def scan_manifest(apk_name):
+    print(f"\n🔍 Scanning manifest of {apk_name}...")
+    time.sleep(1)
+    sample_permissions = [
+        "android.permission.INTERNET",
+        "android.permission.READ_CONTACTS",
+        "android.permission.CAMERA"
+    ]
+    findings = [perm for perm in sample_permissions if perm in INSECURE_PERMISSIONS]
+
+    if findings:
+        print("⚠️ Insecure permissions found:")
+        for f in findings:
+            print("   -", f)
+    else:
+        print("✅ No insecure permissions detected.")
+
+    return findings
+
+# Function to scan for outdated libraries (simulated)
+def scan_libraries():
+    print("\n📦 Checking for outdated libraries...")
+    time.sleep(1)
+    detected = ["com.oldnetwork.lib"]
+    for lib in detected:
+        print(f"⚠️ Outdated Library Detected: {lib}")
+    return detected
+
+# Function to simulate network traffic inspection
+def scan_network_traffic():
+    print("\n🌐 Inspecting network connections...")
+    time.sleep(1)
+    connections = [
+        {"url": "http://example.com/api", "secure": False},
+        {"url": "https://secureapp.com/login", "secure": True}
+    ]
+    for conn in connections:
+        status = "❌ Insecure (HTTP)" if not conn["secure"] else "✅ Secure (HTTPS)"
+        print(f"   - {conn['url']} → {status}")
+    return connections
+
+# Function to generate a report
+def generate_report(apk_name, permissions, libraries, network):
+    print("\n🧾 Generating security report...")
+    report = {
+        "AppName": apk_name,
+        "Timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "InsecurePermissions": permissions,
+        "OutdatedLibraries": libraries,
+        "NetworkFindings": network
+    }
+
+    os.makedirs("MH/reports", exist_ok=True)
+    report_file = f"MH/reports/{apk_name}_report.json"
+
+    with open(report_file, "w") as f:
+        json.dump(report, f, indent=4)
+    print(f"✅ Report saved at: {report_file}")
+
+# Main function
+def main():
+    print("📱 MobileScan — Mobile OS Penetration Testing Toolkit 📱")
+    print("------------------------------------------------------")
+
+    apk_name = input("Enter the mobile app name (e.g., MyApp.apk): ")
+    print("\nStarting Security Analysis... Please wait.\n")
+    time.sleep(1)
+
+    permissions = scan_manifest(apk_name)
+    libraries = scan_libraries()
+    network = scan_network_traffic()
+    generate_report(apk_name, permissions, libraries, network)
+
+    print("\n🎯 Analysis Complete!")
+    print("Check the generated JSON report for details.\n")
+
+if __name__ == "__main__":
+    main()
